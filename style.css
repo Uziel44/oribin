@@ -8,7 +8,7 @@
   --marfim: #f3e9d6;
   --marfim-suave: #cdbfa3;
   --linha: rgba(214, 161, 59, .38);
-  --borda: clamp(14px, 3.6vw, 56px);
+  --borda: clamp(21px, 5.4vw, 84px); /* largura das bordas laterais; o padrão escala junto */
   --titulo: "Cinzel", "Trajan Pro", Georgia, serif;
   --corpo: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
   --ornamento: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='18' fill='%23d6a13b'%3E%3Cpath d='M0 8.5H118V9.5H0zM162 8.5H280V9.5H162zM140 1l8 8-8 8-8-8zM125 5l4 4-4 4-4-4zM155 5l4 4-4 4-4-4z'/%3E%3C/svg%3E");
@@ -257,9 +257,13 @@ a { color: var(--ouro-claro); text-underline-offset: .2em; }
 .rodape { position: relative; isolation: isolate; overflow: hidden; display: grid; justify-items: center; margin-top: clamp(4rem, 9vw, 7rem); padding: 3.5rem 1.25rem 2.5rem; border-top: 1px solid var(--ouro); text-align: center; }
 .rodape::before { left: 0; bottom: 0; transform: translate(-48%, 45%); }
 .rodape::after { right: 0; bottom: 0; transform: translate(48%, 45%); }
-.rodape img { width: 190px; margin-bottom: 1.5rem; padding: .6rem; background: #fff; }
+.rodape-blocos { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.5rem clamp(3rem, 9vw, 8rem); }
+.rodape-bloco { display: grid; justify-items: center; align-content: start; }
+.selo { width: 190px; height: 142px; margin-bottom: 1.5rem; padding: .6rem; background: #fff; object-fit: contain; } /* os dois logos no mesmo tamanho */
+.selo--plexi { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; color: #12271d; font: 700 1.5rem/1.1 var(--corpo); text-decoration: none; }
+.selo--plexi img { width: auto; height: 84px; }
 .rodape-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
-.direitos { margin: .5rem 0 0; font-size: .95rem; color: var(--marfim-suave); }
+.direitos { width: min(100%, 720px); margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--linha); font-size: .95rem; color: var(--marfim-suave); }
 
 /* Foto ampliada */
 .visor { max-width: 94vw; max-height: 96vh; padding: 14px; border: 1px solid var(--ouro); background: var(--noite); color: var(--marfim); }
